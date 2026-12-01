@@ -909,7 +909,13 @@ public class RestResourceController implements InitializingBean {
                 throw new RuntimeException(e);
             }
         }
-        RestModel modelObject = repository.findById(uuid).orElse(null);
+        RestModel modelObject = null;
+        try {
+            modelObject = repository.findById(uuid).orElse(null);
+        } catch (ClassCastException | IllegalArgumentException | AopInvocationException e) {
+            // The "id" is not valid for this repository's identifier type (e.g. a String for an Integer id),
+            // which simply means the object was not found (see below).
+        }
 
         if (modelObject == null) {
             throw new ResourceNotFoundException(apiCategory + "." + model + " with id: " + uuid + " not found");

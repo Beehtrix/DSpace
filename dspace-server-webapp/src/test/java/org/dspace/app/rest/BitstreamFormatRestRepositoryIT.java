@@ -137,6 +137,15 @@ public class BitstreamFormatRestRepositoryIT extends AbstractControllerIntegrati
     }
 
     @Test
+    public void findOneNonExistentIDWithSlashInURL() throws Exception {
+        getClient().perform(get("/api/core/bitstreamformats/audio/x-wav"))
+                .andExpect(status().isNotFound());
+
+        getClient().perform(get("/api/core/bitstreamformats/audio/1"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     public void createAdminAccess() throws Exception {
         BitstreamFormatRest bitstreamFormatRest = this.createRandomMockBitstreamRest(false);
 
